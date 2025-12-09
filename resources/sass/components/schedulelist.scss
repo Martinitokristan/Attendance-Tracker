@@ -13,6 +13,130 @@
         }
     }
 }
+
+/* Consolidated top-level modal styles (clean, not nested) */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    padding: 1rem;
+    overflow-y: auto;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #f8fafc 85%, #eef2ff 100%);
+    padding: 1.8rem 2.2rem;
+    border-radius: 14px;
+    max-width: 760px;
+    width: 100%;
+    box-shadow: 0 20px 50px rgba(2, 6, 23, 0.12);
+    border: 1px solid #eef2ff;
+}
+
+.modal-content .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0;
+}
+
+.modal-header .modal-title {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #3730a3;
+}
+
+.modal-header .btn-close {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid #e6eefc;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: #374151;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content .modal-body .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem 1.5rem;
+    margin-bottom: 1.4rem;
+}
+
+@media (max-width: 700px) {
+    .modal-content .modal-body .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.modal-content .modal-body .form-grid .form-group input,
+.modal-content .modal-body .form-grid .form-group select {
+    min-height: 48px;
+    padding: 0.9rem 1rem;
+    font-size: 1.08rem;
+}
+
+.modal-footer {
+    display: flex;
+    gap: 0.8rem;
+    justify-content: flex-end;
+    padding-top: 0.6rem;
+}
+
+.modal-footer .btn-secondary,
+.modal-footer .btn-primary {
+    min-width: 140px;
+    padding: 0.7rem 1rem;
+}
+
+/* Global modal overrides (force root-level modal styles if nesting in SCSS produced scoped selectors) */
+body .modal-overlay,
+.modal-overlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: rgba(0, 0, 0, 0.5) !important;
+    z-index: 99999 !important;
+    padding: 1rem !important;
+    overflow-y: auto !important;
+}
+
+.modal-content {
+    max-width: 720px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    border-radius: 14px !important;
+    box-shadow: 0 20px 50px rgba(2, 6, 23, 0.12) !important;
+    background: linear-gradient(135deg, #f8fafc 80%, #eef2ff 100%) !important;
+    padding: 1.8rem 2.2rem !important;
+}
+
+.modal-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+}
+.modal-divider {
+    height: 1px !important;
+    background: #e6eefc !important;
+    margin: 0.6rem 0 1rem !important;
+}
+
+/* End global modal overrides */
 /* FIX: Add missing closing brace for root stylesheet */
 
 // Card style for header
@@ -290,232 +414,97 @@
                 }
             }
 
-            // Modal Styles
-            .modal-overlay {
-                position: fixed;
-                inset: 0;
-                background: rgba(0, 0, 0, 0.5);
-                backdrop-filter: blur(4px);
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                z-index: 1000;
-                padding: 1rem;
-                overflow-y: auto;
-                animation: fadeIn 0.2s ease-out;
-
-                @keyframes fadeIn {
-                    from {
-                        opacity: 0;
-                    }
-                    to {
-                        opacity: 1;
-                    }
-                }
-            }
-
-            .modal-content {
-                background: white;
-                border-radius: 16px;
-                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
-                width: 100%;
-                max-width: 700px;
-                max-height: 85vh;
-                display: flex;
-                flex-direction: column;
-                margin: auto;
-                animation: slideUp 0.3s ease-out;
-
-                @keyframes slideUp {
-                    from {
-                        opacity: 0;
-                        transform: translateY(20px);
-                    }
-                    to {
-                        opacity: 1;
-                        transform: translateY(0);
-                    }
-                }
-
-                .modal-header {
-                    display: flex;
-                    justify-content: space-between;
-                    align-items: center;
-                    padding: 1.25rem 1.5rem;
-                    border-bottom: 1px solid #e5e7eb;
-                    flex-shrink: 0;
-
-                    h2 {
-                        font-size: 1.25rem;
-                        font-weight: 700;
-                        color: #1f2937;
-                        margin: 0;
-                        display: flex;
-                        align-items: center;
-                        gap: 0.5rem;
-
-                        svg {
-                            color: #667eea;
-                            font-size: 1.1rem;
-                        }
-                    }
-
-                    .btn-close {
-                        width: 32px;
-                        height: 32px;
-                        border-radius: 50%;
-                        background: #f3f4f6;
-                        border: none;
-                        cursor: pointer;
-                        font-size: 1.5rem;
-                        line-height: 1;
-                        color: #6b7280;
-                        transition: all 0.2s ease;
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-
-                        &:hover {
-                            background: #e5e7eb;
-                            color: #374151;
-                        }
-                    }
-                }
-
-                .modal-body {
-                    padding: 1.5rem;
-                    overflow-y: auto;
-                    flex: 1;
-
-                    .form-grid {
-                        display: grid;
-                        grid-template-columns: repeat(2, 1fr);
-                        gap: 1rem;
-
-                        .form-group {
-                            label {
-                                display: block;
-                                font-weight: 600;
-                                color: #374151;
-                                margin-bottom: 0.4rem;
-                                font-size: 0.85rem;
-                            }
-
-                            input,
-                            select {
-                                width: 100%;
-                                padding: 0.65rem 0.85rem;
-                                border: 2px solid #e5e7eb;
-                                border-radius: 8px;
-                                font-size: 0.9rem;
-                                transition: all 0.2s ease;
-
-                                &:focus {
-                                    outline: none;
-                                    border-color: #667eea;
-                                    box-shadow: 0 0 0 3px
-                                        rgba(102, 126, 234, 0.1);
-                                }
-
-                                &::placeholder {
-                                    color: #9ca3af;
-                                }
-                            }
-
-                            select {
-                                cursor: pointer;
-                            }
-                        }
-                    }
-                }
-
-                .modal-content {
-                    background: white;
-                    padding: 2rem 2.5rem;
-                    border-radius: 16px;
-                    max-width: 540px;
-                    width: 100%;
-                    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08),
-                        0 8px 32px rgba(31, 41, 55, 0.13);
-                    border: 1px solid #f3f4f6;
-                    position: relative;
-                    display: flex;
-                    flex-direction: column;
-                    gap: 1.5rem;
-                    animation: fadeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-                }
-                font-size: 0.9rem;
-                font-weight: 600;
-                cursor: pointer;
-                transition: all 0.2s ease;
-
-                &.btn-secondary {
-                    background: #f3f4f6;
-                    color: #4b5563;
-
-                    &:hover {
-                        background: #e5e7eb;
-                    }
-                }
-
-                &.btn-primary {
-                    background: linear-gradient(135deg, #667eea, #764ba2);
-                    color: white;
-                    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
-
-                    &:hover {
-                        transform: translateY(-1px);
-                        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
-                    }
-
-                    &:disabled {
-                        opacity: 0.6;
-                        cursor: not-allowed;
-                        transform: none;
-                    }
-                }
-            }
-        }
-    }
-
-    @media (max-width: 768px) {
-        .schedules-header {
-            flex-direction: column;
-
-            .header-actions .btn-add {
-                width: 100%;
-            }
+            // Removed incorrectly nested modal styles here to ensure modal rules are emitted at root level.
         }
 
-        .schedule-table {
-            thead th,
-            tbody td {
-                padding: 1rem;
-                font-size: 0.85rem;
-            }
+        /* Top-level modal styles (ensure modal displays even if nested rules are broken) */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 1rem;
+            overflow-y: auto;
         }
 
-        .action-buttons {
-            flex-direction: column;
-
-            .btn-icon {
-                width: 100%;
+        @keyframes scheduleModalSlide {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
             }
         }
 
         .modal-content {
-            max-width: 95%;
-            max-height: 90vh;
+            background: linear-gradient(135deg, #f8fafc 80%, #eef2ff 100%);
+            padding: 2rem 2.4rem;
+            border-radius: 12px;
+            max-width: 680px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(2, 6, 23, 0.12);
+            border: 1px solid #eef2ff;
+            animation: scheduleModalSlide 0.24s ease-out;
+        }
 
-            .modal-body .form-grid {
-                grid-template-columns: 1fr;
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-divider {
+            height: 1px;
+            background: #e6eefc;
+            margin: 0.6rem 0 1rem;
+        }
+
+        /* End top-level modal styles */
+
+        @media (max-width: 768px) {
+            .schedules-header {
+                flex-direction: column;
+
+                .header-actions .btn-add {
+                    width: 100%;
+                }
             }
 
-            .modal-footer {
-                flex-direction: column-reverse;
+            .schedule-table {
+                thead th,
+                tbody td {
+                    padding: 1rem;
+                    font-size: 0.85rem;
+                }
+            }
 
-                button {
+            .action-buttons {
+                flex-direction: column;
+
+                .btn-icon {
                     width: 100%;
+                }
+            }
+
+            .modal-content {
+                max-width: 95%;
+                max-height: 90vh;
+
+                .modal-body .form-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .modal-footer {
+                    flex-direction: column-reverse;
+
+                    button {
+                        width: 100%;
+                    }
                 }
             }
         }

@@ -426,12 +426,12 @@ const ScheduleList = () => {
             {showModal && (
                 <div className="modal-overlay" onClick={handleCloseModal}>
                     <div
-                        className="modal-content"
+                        className="modal-content schedule-modal-card"
                         onClick={(e) => e.stopPropagation()}
                     >
                         <div className="modal-header">
-                            <h2>
-                                <FaClock />{" "}
+                            <h2 className="modal-title">
+                                <FaClock style={{ marginRight: "0.5rem" }} />
                                 {editingSchedule
                                     ? "Edit Schedule"
                                     : "Add New Schedule"}
@@ -443,7 +443,7 @@ const ScheduleList = () => {
                                 &times;
                             </button>
                         </div>
-
+                        <div className="modal-divider" />
                         <form
                             onSubmit={handleSubmit}
                             style={{
@@ -472,8 +472,8 @@ const ScheduleList = () => {
                                             }}
                                             required
                                         >
-                                            <option value="">
-                                                Select Department
+                                            <option value="" disabled>
+                                                Department
                                             </option>
                                             {departments.map((dept) => (
                                                 <option
@@ -496,8 +496,8 @@ const ScheduleList = () => {
                                             required
                                             disabled={!selectedDepartment}
                                         >
-                                            <option value="">
-                                                Select Section
+                                            <option value="" disabled>
+                                                Section
                                             </option>
                                             {sections
                                                 .filter(
@@ -554,8 +554,8 @@ const ScheduleList = () => {
                                             required
                                             disabled={!selectedDepartment}
                                         >
-                                            <option value="">
-                                                Select Subject
+                                            <option value="" disabled>
+                                                Subject
                                             </option>
                                             {subjects
                                                 .filter(
@@ -591,8 +591,8 @@ const ScheduleList = () => {
                                             required
                                             disabled={!selectedDepartment}
                                         >
-                                            <option value="">
-                                                Select Teacher
+                                            <option value="" disabled>
+                                                Teacher
                                             </option>
                                             {teachers
                                                 .filter(
@@ -627,7 +627,9 @@ const ScheduleList = () => {
                                             onChange={handleInputChange}
                                             required
                                         >
-                                            <option value="">Select Day</option>
+                                            <option value="" disabled>
+                                                Day
+                                            </option>
                                             {daysOfWeek.map((day) => (
                                                 <option key={day} value={day}>
                                                     {day}
@@ -644,6 +646,8 @@ const ScheduleList = () => {
                                             value={formData.start_time}
                                             onChange={handleInputChange}
                                             required
+                                            placeholder="Start Time"
+                                            style={{ fontSize: "0.85em" }}
                                         />
                                     </div>
 
@@ -655,6 +659,8 @@ const ScheduleList = () => {
                                             value={formData.end_time}
                                             onChange={handleInputChange}
                                             required
+                                            placeholder="End Time"
+                                            style={{ fontSize: "0.85em" }}
                                         />
                                     </div>
 
@@ -665,7 +671,8 @@ const ScheduleList = () => {
                                             name="room_number"
                                             value={formData.room_number}
                                             onChange={handleInputChange}
-                                            placeholder="e.g., 101, Lab 1"
+                                            placeholder="101, Lab 1"
+                                            style={{ fontSize: "0.85em" }}
                                         />
                                     </div>
 
@@ -676,8 +683,9 @@ const ScheduleList = () => {
                                             name="academic_year"
                                             value={formData.academic_year}
                                             onChange={handleInputChange}
-                                            placeholder="e.g., 2025-2026"
+                                            placeholder="2025-2026"
                                             required
+                                            style={{ fontSize: "0.85em" }}
                                         />
                                     </div>
 
@@ -689,8 +697,8 @@ const ScheduleList = () => {
                                             onChange={handleInputChange}
                                             required
                                         >
-                                            <option value="">
-                                                Select Semester
+                                            <option value="" disabled>
+                                                Semester
                                             </option>
                                             {semesters.map((sem) => (
                                                 <option key={sem} value={sem}>
