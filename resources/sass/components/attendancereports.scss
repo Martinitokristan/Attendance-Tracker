@@ -1,0 +1,447 @@
+// Attendance Reports Component Styles
+.reports-container {
+    animation: fadeIn 0.5s ease-out;
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+.reports-header {
+    margin-bottom: 2rem;
+
+    h1 {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #1f2937;
+        margin: 0 0 0.5rem 0;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+
+        svg {
+            color: #667eea;
+        }
+    }
+
+    p {
+        color: #6b7280;
+        margin: 0;
+        font-size: 0.95rem;
+    }
+}
+
+.report-controls {
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+
+    .controls-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+        label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 0.75rem;
+            font-size: 0.875rem;
+
+            svg {
+                color: #667eea;
+            }
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            background: white;
+
+            &:focus {
+                outline: none;
+                border-color: #667eea;
+                box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            }
+
+            &:hover {
+                border-color: #d1d5db;
+            }
+        }
+    }
+
+    .btn-generate {
+        width: auto;
+        max-width: 300px;
+        padding: 0.625rem 1.5rem;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.875rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        transition: all 0.2s ease;
+        box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+
+        svg {
+            font-size: 0.95rem;
+        }
+
+        &:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        &:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    }
+}
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+
+    .stat-card {
+        background: white;
+        padding: 1.75rem;
+        border-radius: 16px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        &:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+
+            &.present {
+                background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+                color: #059669;
+            }
+
+            &.absent {
+                background: linear-gradient(135deg, #fee2e2, #fecaca);
+                color: #dc2626;
+            }
+
+            &.late {
+                background: linear-gradient(135deg, #fef3c7, #fde68a);
+                color: #d97706;
+            }
+
+            &.total {
+                background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+                color: #667eea;
+            }
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: #6b7280;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1f2937;
+            margin: 0;
+        }
+
+        .stat-percentage {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-top: 0.5rem;
+
+            .percentage-bar {
+                height: 6px;
+                background: #f3f4f6;
+                border-radius: 3px;
+                overflow: hidden;
+                margin-top: 0.5rem;
+
+                .percentage-fill {
+                    height: 100%;
+                    border-radius: 3px;
+                    transition: width 0.6s ease;
+
+                    &.present {
+                        background: linear-gradient(90deg, #10b981, #059669);
+                    }
+
+                    &.absent {
+                        background: linear-gradient(90deg, #ef4444, #dc2626);
+                    }
+
+                    &.late {
+                        background: linear-gradient(90deg, #f59e0b, #d97706);
+                    }
+                }
+            }
+        }
+    }
+}
+
+.reports-content,
+.reports-table-container,
+.perfect-attendance-container {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+
+    .reports-table-wrapper,
+    .table-wrapper {
+        overflow-x: auto;
+
+        &::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        &::-webkit-scrollbar-track {
+            background: #f9fafb;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 4px;
+
+            &:hover {
+                background: #9ca3af;
+            }
+        }
+    }
+
+    .reports-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+
+        thead {
+            background: linear-gradient(135deg, #f9fafb, #f3f4f6);
+
+            th {
+                padding: 1.25rem 1.5rem;
+                text-align: left;
+                font-weight: 700;
+                font-size: 0.75rem;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                color: #374151;
+                border-bottom: 2px solid #e5e7eb;
+                white-space: nowrap;
+            }
+        }
+
+        tbody {
+            tr {
+                transition: all 0.2s ease;
+
+                &:hover {
+                    background: #f9fafb;
+                }
+
+                &:not(:last-child) td {
+                    border-bottom: 1px solid #f3f4f6;
+                }
+
+                td {
+                    padding: 1.25rem 1.5rem;
+                    color: #4b5563;
+                    font-size: 0.9rem;
+                }
+            }
+        }
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 0.375rem 0.875rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+
+        &.present {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            color: #065f46;
+        }
+
+        &.absent {
+            background: linear-gradient(135deg, #fee2e2, #fecaca);
+            color: #991b1b;
+        }
+
+        &.late {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            color: #92400e;
+        }
+    }
+
+    .badge-classes {
+        display: inline-block;
+        padding: 0.375rem 0.875rem;
+        background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+        color: #4338ca;
+        font-size: 0.75rem;
+        font-weight: 700;
+        border-radius: 20px;
+    }
+}
+
+.perfect-attendance-container {
+    .perfect-header {
+        padding: 1.5rem;
+        background: linear-gradient(135deg, #fef3c7, #fde68a);
+        border-bottom: 2px solid #f59e0b;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+
+        svg {
+            font-size: 1.75rem;
+            color: #d97706;
+        }
+
+        h3 {
+            margin: 0;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #92400e;
+        }
+    }
+}
+
+.loading-state,
+.error-state,
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+
+    .spinner {
+        display: inline-block;
+        width: 48px;
+        height: 48px;
+        border: 4px solid #f3f4f6;
+        border-top-color: #667eea;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    }
+
+    svg {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        opacity: 0.5;
+        color: #9ca3af;
+    }
+
+    p {
+        margin-top: 1rem;
+        color: #6b7280;
+        font-size: 1rem;
+        font-weight: 500;
+
+        &.error-message {
+            color: #dc2626;
+        }
+    }
+}
+
+@media (max-width: 1024px) {
+    .report-controls .controls-row {
+        grid-template-columns: 1fr;
+    }
+
+    .statistics-cards {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .reports-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .report-controls {
+        padding: 1.25rem;
+    }
+
+    .statistics-cards {
+        grid-template-columns: 1fr;
+
+        .stat-card .stat-value {
+            font-size: 1.75rem;
+        }
+    }
+
+    .reports-table {
+        thead th,
+        tbody td {
+            padding: 1rem;
+            font-size: 0.85rem;
+        }
+    }
+}
